@@ -95,3 +95,11 @@ A 9:16-os kivágás arc/test/autó/állat-követéssel (YOLO) készült, minden 
 - **Források:** RDR2 Trailer #2 (Dailymotion x62ddup), Debut Trailer (x4y9x0a), Official Launch Trailer 4K (x6vp15t)
 - **Hossz:** 21,2 mp · 1080x1920 · 60 fps · 19 vágás (2 ütemenként, érzelmesebb tempó), drop 6,5 mp-nél
 - **TikTok-leírás:** Minden nyár egyszer véget ér 🤠🌅 #rdr2 #arthurmorgan #reddeadredemption2 #edit #fyp #foryou #nyáriszünet #nostalgia #magyartiktok #memoryreboot
+
+## 11 – Ugráló állatok (`11_ugralo_allatok.mp4`)
+- **Téma:** Random edit, mémszöveg nélkül: kőszáli kecskék a függőleges gáton és a sziklafalon, ugráló kecskegidák, egy repülő macska, a végén egy róka bámul a kamerába.
+- **Felirat:** nincs, csak a kép és a zene.
+- **Zene:** Eternxlkz – BRODYAGA FUNK (SoundCloud, hivatalos feltöltés; drop 0:19.9)
+- **Források (Dailymotion):** Planet Earth II – kőszáli kecske és róka (x7si0qy), kecskék a Cingino-gáton (x7m88tx, x15zvov), ugráló kecskegidák (x6irv16, x7vpovx), Slow Mo Guys – ugró macska (x53wf33)
+- **Hossz:** 21,3 mp · 1080x1920 · 60 fps · 23 vágás, drop 6,5 mp-nél
+- **TikTok-leírás:** a fizika csak javaslat 🐐🧗 #kecske #goat #ibex #állatok #random #edit #fyp #foryou #magyartiktok #brodyagafunk
