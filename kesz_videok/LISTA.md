@@ -103,3 +103,11 @@ A 9:16-os kivágás arc/test/autó/állat-követéssel (YOLO) készült, minden 
 - **Források (Dailymotion):** Planet Earth II – kőszáli kecske és róka (x7si0qy), kecskék a Cingino-gáton (x7m88tx, x15zvov), ugráló kecskegidák (x6irv16, x7vpovx), Slow Mo Guys – ugró macska (x53wf33)
 - **Hossz:** 21,3 mp · 1080x1920 · 60 fps · 23 vágás, drop 6,5 mp-nél
 - **TikTok-leírás:** a fizika csak javaslat 🐐🧗 #kecske #goat #ibex #állatok #random #edit #fyp #foryou #magyartiktok #brodyagafunk
+
+## 12 – Kapibarák (`12_kapibara.mp4`)
+- **Téma:** Random edit, mémszöveg nélkül: kemény phonk és teljesen nyugodt kapibarák (narancsos fürdő, ásítás, úszás, unikornis-úszógumi, macska a kapibarák között), a végén lassítva egy fürdőző kapibara.
+- **Felirat:** nincs, csak a kép és a zene.
+- **Zene:** ZWE1HVNDXR – LOVELY BASTARDS w/ yatashigang (SoundCloud, hivatalos feltöltés; drop 0:25.7)
+- **Források (Dailymotion):** kapibarák yuzu-fürdőben (x2hdwfb, x6zqs82), Choco kapibara ásít (x6zfc5c), úszó kapibara (x4uxdhf, x4v99z1), macska a kapibarák közt (x8gz5pe), kapibara és collie-k (x4fhl13), masszázs (x5n95v1), tó (x9lz4hc)
+- **Hossz:** 21,1 mp · 1080x1920 · 60 fps · 27 vágás, drop 6,5 mp-nél
+- **TikTok-leírás:** semmi sem zavarja 🍊🛁 #kapibara #capybara #okipullup #chill #random #edit #fyp #foryou #magyartiktok #lovelybastards
