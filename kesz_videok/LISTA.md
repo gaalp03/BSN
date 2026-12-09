@@ -19,3 +19,12 @@ Mind 1080x1920, 60 fps, H.264 (CRF 18, preset medium) + AAC 256k, hangerő -13 L
 - **Források:** John Wick: Chapter 4 hivatalos trailerek (Dailymotion x8igmjm 4K, x8febbv 1440p)
 - **Hossz:** 22,0 mp · 1080x1920 · 60 fps · 21 vágás, drop 6,0 mp-nél
 - **TikTok-leírás:** Senki nem nyúl a mentésemhez. Senki. 🔫🎮 #johnwick #keanureeves #edit #fyp #foryou #gamer #testvérek #magyartiktok #phonk #murderinmymind
+
+## 04 – Mr. Bean (`04_mr_bean.mp4`)
+- **Téma:** Mr. Bean a vizsgán – mindenki, aki már ült témazárón.
+- **Setup (drop előtt):** Amikor a témazárón meglátod az első feladatot:
+- **Punchline (dropra):** Én a következő 45 percben:  → a végén: Eredmény: 1-es
+- **Zene:** LXNGVX – Montagem Mysterious Game (SoundCloud, hivatalos feltöltés; drop 0:29.6)
+- **Források:** Mr Bean Official – „Mr Bean's BAD EXAM” (Dailymotion x8aucy4, 1080p)
+- **Hossz:** 20,3 mp · 1080x1920 · 60 fps · 21 vágás, drop 6,46 mp-nél
+- **TikTok-leírás:** Témazáró: 45 perc. Én: 45 perc pánik 😭📚 #mrbean #suli #témazáró #edit #fyp #foryou #vicces #magyartiktok #montagem #phonk

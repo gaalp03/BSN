@@ -33,8 +33,8 @@ SHOTS = [
     dict(t0=B[17], t1=B[18], src='st', ss=46.5, cx=A, mode='auto', inn='cut'),
     dict(t0=B[18], t1=B[20], src='st', ss=258.0, cx=A, inn='whip', dir=-1),
     dict(t0=B[20], t1=B[21], src='st', ss=29.5, cx=A, mode='auto', inn='cut'),
-    dict(t0=B[21], t1=B[22], src='st', ss=39.0, cx=A, mode='auto', inn='cut'),
-    dict(t0=B[22], t1=B[24], src='st', ss=33.8, cx=A, mode='auto', inn='cut'),
+    dict(t0=B[21], t1=B[22], src='st', ss=39.0, cx=A, mode='fit', fitw=0.5, inn='cut'),
+    dict(t0=B[22], t1=B[24], src='st', ss=33.8, cx=A, mode='fit', fitw=0.5, inn='cut'),
     dict(t0=B[24], t1=TEND, src='st', ss=62.0, sp=[(0, 0.9), (.12, 0.45), (1, 0.45)], cx=A, mode='auto', inn='hit'),
 ]
 CAPS = [
