@@ -1,0 +1,12 @@
+kit/
+tmp/
+work/*/src/
+work/*/music/
+work/*/tmp/
+work/*/chk/
+work/*/*.mp4
+work/*/*.wav
+*.webm
+*.m4a
+*.part
+__pycache__/
