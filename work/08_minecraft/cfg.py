@@ -1,7 +1,7 @@
 # 08 - Minecraft  |  music: DVRST - Close Eyes (SoundCloud, official), drop 20.09s, ~130 bpm
 # sources (Dailymotion): A Minecraft Movie final trailer 4K (x9fc0o0), teaser 4K (x956i4g)
 W_ = '/home/user/BSN/work/08_minecraft/'
-SOURCES = {'f': dict(path=W_ + 'src/final.mp4'), 't': dict(path=W_ + 'src/teaser.mp4')}
+SOURCES = {'f': dict(path=W_ + 'src/final.mp4', crop=(3840, 2072, 0, 44)), 't': dict(path=W_ + 'src/teaser.mp4', crop=(3840, 2072, 0, 44))}
 OUT = W_ + 'video_only.mp4'
 MUSIC = W_ + 'music/close_eyes.wav'
 DROP = 6.5
@@ -29,7 +29,7 @@ SHOTS = [
     dict(t0=B[15], t1=B[16], src='f', ss=94.45, cx=.5, inn='cut'),
     dict(t0=B[16], t1=B[18], src='f', ss=76.43, sp=0.9, cx=A, mode='auto', inn='whip', dir=-1),
     dict(t0=B[18], t1=B[19], src='t', ss=25.95, cx=.5, inn='cut'),
-    dict(t0=B[19], t1=B[20], src='f', ss=81.48, sp=0.95, cx=A, inn='glitch'),
+    dict(t0=B[19], t1=B[20], src='f', ss=81.47, sp=0.85, cx=A, inn='glitch'),
     dict(t0=B[20], t1=B[22], src='t', ss=32.82, cx=.5, mode='fit', fitw=0.5, inn='cut'),
     dict(t0=B[22], t1=B[23], src='f', ss=63.45, cx=A, inn='cut'),
     dict(t0=B[23], t1=B[24], src='f', ss=91.2, cx=A, inn='cut'),

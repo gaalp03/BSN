@@ -1,7 +1,7 @@
 # 07 - Cheetah hunt  |  music: Dxrk ダーク - RAVE (SoundCloud, official), drop 16.06s, 120 bpm
 # sources (Dailymotion): Our Planet - Cheetah Hunt clip (x758igu), BBC Earth - Dynasties II cheetah cubs (x8ikdnz)
 W_ = '/home/user/BSN/work/07_gepard/'
-SOURCES = {'op': dict(path=W_ + 'src/ourplanet.mp4', crop=(1920, 930, 0, 0)), 'bbc': dict(path=W_ + 'src/bbc.mp4')}
+SOURCES = {'op': dict(path=W_ + 'src/ourplanet.mp4', crop=(1920, 896, 0, 0)), 'bbc': dict(path=W_ + 'src/bbc.mp4')}
 OUT = W_ + 'video_only.mp4'
 MUSIC = W_ + 'music/rave.wav'
 DROP = 6.5
@@ -24,12 +24,12 @@ SHOTS = [
     dict(t0=B[7], t1=B[8], src='op', ss=77.0, cx=A, cls=AN, mode='auto', inn='cut'),
     dict(t0=B[8], t1=B[10], src='op', ss=106.5, cx=A, cls=AN, mode='auto', inn='zoomin'),
     dict(t0=B[10], t1=B[11], src='op', ss=113.0, cx=A, cls=AN, mode='auto', inn='cut'),
-    dict(t0=B[11], t1=B[12], src='op', ss=20.0, cx=A, cls=AN, inn='cut'),
+    dict(t0=B[11], t1=B[12], src='op', ss=54.0, cx=A, cls=AN, inn='cut'),
     dict(t0=B[12], t1=B[14], src='op', ss=118.5, cx=A, cls=AN, mode='auto', inn='whip', dir=-1),
-    dict(t0=B[14], t1=B[15], src='bbc', ss=2.0, cx=A, cls=AN, inn='cut'),
+    dict(t0=B[14], t1=B[15], src='op', ss=17.0, cx=A, cls=AN, inn='cut'),
     dict(t0=B[15], t1=B[16], src='op', ss=80.0, cx=A, cls=AN, mode='auto', inn='glitch'),
     dict(t0=B[16], t1=B[18], src='op', ss=132.5, cx=A, cls=AN, mode='auto', inn='cut'),
-    dict(t0=B[18], t1=B[19], src='bbc', ss=92.5, cx=A, cls=AN, inn='cut'),
+    dict(t0=B[18], t1=B[19], src='op', ss=22.0, cx=A, cls=AN, inn='cut'),
     dict(t0=B[19], t1=B[20], src='op', ss=92.0, cx=A, cls=AN, mode='auto', inn='cut'),
     dict(t0=B[20], t1=B[22], src='op', ss=140.0, cx=A, cls=AN, mode='auto', inn='zoomin'),
     dict(t0=B[22], t1=TEND, src='bbc', ss=140.0, sp=[(0, 0.9), (.1, 0.6), (1, 0.6)], cx=.33, z=[(0, 1.0), (1, 1.06)], inn='hit'),
