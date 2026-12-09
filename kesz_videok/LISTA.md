@@ -20,6 +20,15 @@ Mind 1080x1920, 60 fps, H.264 (CRF 18, preset medium) + AAC 256k, hangerő -13 L
 - **Hossz:** 22,0 mp · 1080x1920 · 60 fps · 21 vágás, drop 6,0 mp-nél
 - **TikTok-leírás:** Senki nem nyúl a mentésemhez. Senki. 🔫🎮 #johnwick #keanureeves #edit #fyp #foryou #gamer #testvérek #magyartiktok #phonk #murderinmymind
 
+## 03 – Joker (`03_joker.mp4`)
+- **Téma:** Joker lépcsős tánca – a péntek délutáni szabadság.
+- **Setup (drop előtt):** Amikor pénteken kicsengetnek az utolsó óráról:
+- **Punchline (dropra):** Én:
+- **Zene:** CURSEDEVIL, DJ FKU & Skorde – TUCA DONKA (SoundCloud, Tribal Trap hivatalos; drop 0:44.2)
+- **Források:** Joker (2019) – „Stairs Dance” jelenet (Dailymotion x7z342x) és a hivatalos final trailer (x7ie2tw)
+- **Hossz:** 20,2 mp · 1080x1920 · 60 fps · 22 vágás, drop 6,46 mp-nél
+- **TikTok-leírás:** Péntek 13:45, és hirtelen minden jó 🕺🃏 #joker #péntek #hétvége #edit #fyp #foryou #suli #magyartiktok #tucadonka #phonk
+
 ## 04 – Mr. Bean (`04_mr_bean.mp4`)
 - **Téma:** Mr. Bean a vizsgán – mindenki, aki már ült témazárón.
 - **Setup (drop előtt):** Amikor a témazárón meglátod az első feladatot:
