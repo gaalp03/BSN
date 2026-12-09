@@ -46,3 +46,12 @@ Mind 1080x1920, 60 fps, H.264 (CRF 18, preset medium) + AAC 256k, hangerő -13 L
 - **Források:** F1 (2025, Brad Pitt) – exclusive final trailer 4K (Dailymotion x9sid18)
 - **Hossz:** 21,3 mp · 1080x1920 · 60 fps · 23 vágás, drop 6,46 mp-nél
 - **TikTok-leírás:** 8 perc alatt otthonról a padig 🏎️💨 #f1 #formula1 #bradpitt #edit #fyp #foryou #suli #elkésni #magyartiktok #neonblade
+
+## 06 – Rakétakilövés: Artemis és Starship (`06_raketa.mp4`)
+- **Téma:** Történelmi pillanat: rakétakilövések (NASA Artemis I–II, SpaceX Starship) – így indul az ember, ha kész a vacsora.
+- **Setup (drop előtt):** Anya: „Kész a vacsora!”
+- **Punchline (dropra):** Én a szobámból:  → a végén: Anya: „De előbb mosogass el.”
+- **Zene:** INTERWORLD – METAMORPHOSIS (SoundCloud, hivatalos feltöltés; drop 0:10.9)
+- **Források:** Artemis I kilövés (Dailymotion x8fls2a), Artemis II cinematic slow-mo 4K (xa7gm4s), Starship Flight 3 (x97a20y)
+- **Hossz:** 21,6 mp · 1080x1920 · 60 fps · 20 vágás, drop 6,5 mp-nél
+- **TikTok-leírás:** 0-ról 28 000 km/h, ha vacsora van 🚀🍝 #artemis #nasa #spacex #starship #edit #fyp #foryou #vacsora #magyartiktok #metamorphosis
