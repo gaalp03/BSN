@@ -10,3 +10,4 @@ work/*/*.wav
 *.m4a
 *.part
 __pycache__/
+work/_track_cache.json
