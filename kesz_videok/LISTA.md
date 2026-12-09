@@ -37,3 +37,12 @@ Mind 1080x1920, 60 fps, H.264 (CRF 18, preset medium) + AAC 256k, hangerő -13 L
 - **Források:** Mr Bean Official – „Mr Bean's BAD EXAM” (Dailymotion x8aucy4, 1080p)
 - **Hossz:** 20,3 mp · 1080x1920 · 60 fps · 21 vágás, drop 6,46 mp-nél
 - **TikTok-leírás:** Témazáró: 45 perc. Én: 45 perc pánik 😭📚 #mrbean #suli #témazáró #edit #fyp #foryou #vicces #magyartiktok #montagem #phonk
+
+## 05 – Forma–1 (`05_f1.mp4`)
+- **Téma:** F1-es versenyautók – így megy suliba, aki elaludt.
+- **Setup (drop előtt):** Amikor 7:52-kor ébredsz, és 8-kor kezdődik az óra:
+- **Punchline (dropra):** Én a suliba menet:  → a végén: 7:59. Beértem.
+- **Zene:** MoonDeity – NEON BLADE (SoundCloud, hivatalos feltöltés; drop 1:36.1)
+- **Források:** F1 (2025, Brad Pitt) – exclusive final trailer 4K (Dailymotion x9sid18)
+- **Hossz:** 21,3 mp · 1080x1920 · 60 fps · 23 vágás, drop 6,46 mp-nél
+- **TikTok-leírás:** 8 perc alatt otthonról a padig 🏎️💨 #f1 #formula1 #bradpitt #edit #fyp #foryou #suli #elkésni #magyartiktok #neonblade
