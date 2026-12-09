@@ -15,6 +15,7 @@ The config file is plain Python and defines:
 Keyframe values are either a number or a list of (fraction_of_shot, value).
 """
 import numpy as np, cv2, subprocess, math, sys, os, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fractions import Fraction
 from PIL import Image, ImageDraw, ImageFont
 
@@ -157,17 +158,20 @@ class Grader:
         vig = g.get('vig', 0.32)
         yy, xx = np.mgrid[0:H:4, 0:W:4]
         rr = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
-        self.vig = cv2.resize(np.clip(1 - vig * np.clip(rr - 0.6, 0, 1) ** 1.6, 0, 1).astype(np.float32), (W, H))[..., None]
+        v = cv2.resize(np.clip(1 - vig * np.clip(rr - 0.6, 0, 1) ** 1.6, 0, 1).astype(np.float32), (W, H))
+        self.vig3 = np.repeat((v * 255).astype(np.uint8)[..., None], 3, axis=2)
+        self.lp3 = self.lp.reshape(1, 256, 3); self.lm3 = self.lm.reshape(1, 256, 3)
 
     def __call__(self, img, pre, satmul=1.0):
         q = self.p if pre else self.m
-        hsv = cv2.cvtColor(img, cv2.COLOR_RGB2HSV)
-        hsv[..., 1] = cv2.convertScaleAbs(hsv[..., 1], alpha=q['sat'] * satmul)
-        img = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB)
-        lut = self.lp if pre else self.lm
-        out = cv2.merge([cv2.LUT(img[..., i], lut[:, i]) for i in range(3)]).astype(np.float32) * self.vig
+        s = q['sat'] * satmul
+        if abs(s - 1) > 0.01:
+            g3 = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB)
+            img = cv2.addWeighted(img, s, g3, 1 - s, 0)
+        out = cv2.LUT(img, self.lp3 if pre else self.lm3)
+        out = cv2.multiply(out, self.vig3, scale=1 / 255)
         if q['bright'] != 1.0:
-            out *= q['bright']
+            out = cv2.convertScaleAbs(out, alpha=q['bright'])
         return out
 
 
@@ -217,47 +221,69 @@ def paste_caption(img, cap, cy, scale=1.0, alpha=1.0, dy=0):
     hh = cap.shape[0]
     y0 = int(cy - hh // 2 + dy); y0 = min(max(0, y0), H - hh)
     al = cap[..., 3:4] * alpha; rgb = cap[..., :3] * 255
-    img[y0:y0 + hh] = img[y0:y0 + hh] * (1 - al) + rgb * al
+    reg = img[y0:y0 + hh].astype(np.float32)
+    img[y0:y0 + hh] = np.clip(reg * (1 - al) + rgb * al, 0, 255).astype(np.uint8)
 
 
 # ---------------------------------------------------------------- effects
 def window(fr, src, cx, cy, mode, z, fitw, rot=0, sx=0, sy=0, bgdim=0.45):
+    """returns uint8 RGB HxW"""
     FW, FH = src.FW, src.FH
-    if mode == 'fill':
-        cw = 1080.0 / z
-    else:
-        cw = max(1080.0, fitw * FW) / z
+    cw = 1080.0 / z if mode == 'fill' else max(1080.0, fitw * FW) / z
     wh = min(FH, cw * 16 / 9)
     cxp = float(np.clip(cx * FW, cw / 2, FW - cw / 2)); cyp = float(np.clip(FH * cy, wh / 2, FH - wh / 2))
-    s = W / cw; band = FH * s if mode == 'fit' else wh * s
-    if abs(s - 1) < 1e-3 and not rot and band >= H - 2 and sx == 0 and sy == 0:
-        x0 = int(round(cxp - 540)); x0 = min(max(x0, 0), FW - W)
-        y0 = int(round(cyp - 960)); y0 = min(max(y0, 0), FH - H)
-        return fr[y0:y0 + H, x0:x0 + W].astype(np.float32)
     if mode == 'fit':
         cyp = FH / 2
+    s = W / cw
+    # source rectangle that maps onto the output canvas
+    x0 = cxp - (W / 2 + sx) / s; y0 = cyp - (H / 2 + sy) / s; rw = W / s; rh = H / s
+    if not rot and x0 >= -0.5 and x0 + rw <= FW + 0.5:
+        if abs(s - 1) < 1e-3 and y0 >= -0.5 and y0 + rh <= FH + 0.5:
+            ix = int(round(x0)); iy = int(round(y0)); ix = min(max(ix, 0), FW - W); iy = min(max(iy, 0), FH - H)
+            return fr[iy:iy + H, ix:ix + W].copy()
+        ys0 = max(0.0, y0); ys1 = min(float(FH), y0 + rh)
+        ix0 = int(round(x0)); ix1 = int(round(x0 + rw)); ix0 = max(0, ix0); ix1 = min(FW, max(ix0 + 2, ix1))
+        iy0 = int(round(ys0)); iy1 = int(round(ys1))
+        dy0 = int(round((ys0 - y0) * s)); dy1 = int(round((ys1 - y0) * s)); dy0 = max(0, dy0); dy1 = min(H, max(dy0 + 2, dy1))
+        crop = fr[iy0:iy1, ix0:ix1]
+        interp = cv2.INTER_CUBIC if s > 1 else cv2.INTER_AREA
+        fg = cv2.resize(crop, (W, dy1 - dy0), interpolation=interp)
+        if dy0 <= 0 and dy1 >= H:
+            return fg
+        out = _blurbg(fr, cxp, FW, bgdim)
+        out[dy0:dy1] = fg
+        _soften(out, fg, dy0, dy1)
+        return out
     M = np.array([[s, 0, W / 2 - s * cxp + sx], [0, s, H / 2 - s * cyp + sy]], np.float64)
     if rot:
         R = cv2.getRotationMatrix2D((W / 2, H / 2), rot, 1.0); M = (R @ np.vstack([M, [0, 0, 1]]))[:2]
-    if band < H - 2:
-        bx = int(np.clip(cxp, 540, FW - 540)); sl = fr[:, max(0, bx - 540):bx + 540]
-        small = cv2.resize(sl, (108, 192), interpolation=cv2.INTER_AREA)
-        small = cv2.GaussianBlur(small, (0, 0), 3.2)
-        bg = cv2.resize(small, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32) * bgdim
-        fg = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
-        y0 = int(round(H / 2 - band / 2 + sy)); y1 = int(round(H / 2 + band / 2 + sy))
-        y0 = max(0, y0); y1 = min(H, y1)
-        # soft edge so the band does not look pasted on
-        bg[y0:y1] = fg[y0:y1]
-        e = 14
-        for k in range(e):
-            a = (k + 1) / (e + 1)
-            if y0 + k < H:
-                bg[y0 + k] = fg[y0 + k] * a + bg[y0 + k] * (1 - a) if y0 > 0 else bg[y0 + k]
-            if y1 - 1 - k >= 0:
-                bg[y1 - 1 - k] = fg[y1 - 1 - k] * a + bg[y1 - 1 - k] * (1 - a) if y1 < H else bg[y1 - 1 - k]
-        return bg
-    return cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    band = FH * s
+    if mode == 'fit' and band < H - 2:
+        out = _blurbg(fr, cxp, FW, bgdim)
+        fg = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        dy0 = max(0, int(round(H / 2 - band / 2 + sy))); dy1 = min(H, int(round(H / 2 + band / 2 + sy)))
+        out[dy0:dy1] = fg[dy0:dy1]
+        return out
+    return cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+
+def _blurbg(fr, cxp, FW, bgdim):
+    bx = int(np.clip(cxp, 540, FW - 540)); sl = fr[:, max(0, bx - 540):bx + 540]
+    small = cv2.resize(sl, (108, 192), interpolation=cv2.INTER_AREA)
+    small = cv2.GaussianBlur(small, (0, 0), 3.2)
+    return cv2.convertScaleAbs(cv2.resize(small, (W, H), interpolation=cv2.INTER_CUBIC), alpha=bgdim)
+
+
+def _soften(out, fg, dy0, dy1, e=14):
+    """feather the band edges into the blurred background"""
+    if dy0 > 0:
+        a = np.linspace(0, 1, e + 2)[1:-1, None, None].astype(np.float32)
+        r = out[dy0:dy0 + e].astype(np.float32); bgr = out[max(0, dy0 - 1):max(0, dy0 - 1) + 1].astype(np.float32)
+        out[dy0:dy0 + e] = (r * a + bgr * (1 - a)).astype(np.uint8)
+    if dy1 < H:
+        a = np.linspace(1, 0, e + 2)[1:-1, None, None].astype(np.float32)
+        r = out[dy1 - e:dy1].astype(np.float32); bgr = out[dy1:dy1 + 1].astype(np.float32)
+        out[dy1 - e:dy1] = (r * a + bgr * (1 - a)).astype(np.uint8)
 
 
 def ca(img, d):
@@ -286,16 +312,17 @@ def zblur(img, amt):
     """cheap radial zoom blur: average of a few scaled copies"""
     if amt < 0.004:
         return img
-    acc = img.copy(); n = 1
+    acc = img.astype(np.float32); n = 1
     for i in range(1, 5):
         s = 1 + amt * i / 4
         M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, s)
         acc += cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); n += 1
-    return acc / n
+    return np.clip(acc / n, 0, 255).astype(np.uint8)
 
 
 def glitch(img, strength, seed):
     rng = np.random.default_rng(seed)
+    img = img.astype(np.float32)
     out = img.copy()
     d = int(26 * strength) + 2
     out[..., 0] = np.roll(img[..., 0], d, axis=1); out[..., 2] = np.roll(img[..., 2], -d, axis=1)
@@ -305,7 +332,7 @@ def glitch(img, strength, seed):
         if rng.random() < 0.3:
             out[y0:y0 + hh, :, int(rng.integers(0, 3))] *= 1.35
     out[::3] *= 0.86
-    return np.clip(out, 0, 255)
+    return np.clip(out, 0, 255).astype(np.uint8)
 
 
 def leak_tex(u, seed, color):
@@ -324,8 +351,8 @@ def leak_tex(u, seed, color):
 
 
 def screen(img, tex, a):
-    t = tex * a
-    return 255 - (255 - img) * (255 - t) / 255
+    t = np.clip(tex * a, 0, 255).astype(np.uint8)
+    return 255 - cv2.multiply(255 - img, 255 - t, scale=1 / 255)
 
 
 def sharpen(img, amt, sigma=1.3):
@@ -369,6 +396,24 @@ def render(cfg, preview=False, only=None):
         ts = []; acc = 0.0
         for j in range(n):
             ts.append(acc); acc += kfl(sp, (j + .5) / n) / FPS
+        if isinstance(cxk, dict) or cxk == 'auto':
+            import track
+            o = cxk if isinstance(cxk, dict) else {}
+            kfx, info = track.auto_cx(src.path, S_crop(cfg, S['src']), S['ss'], acc, tuple(o.get('cls', S.get('cls', (0,)))), o.get('bias', S.get('bias', 0.0)), pick=S.get('pick', 'center'))
+            if src.flip and isinstance(kfx, list):
+                kfx = [(a, 1 - v) for a, v in kfx]
+            print(f'   auto cx {S["src"]}@{S["ss"]}: {kfx} {info}', flush=True)
+            cxk = kfx
+            if mode == 'auto':
+                wfrac = 1080.0 / src.FW
+                mw = info.get('maxw', 0)
+                if mw > wfrac * 1.3:
+                    mode = 'fit'; fwk = S.get('fitw', min(0.5, max(0.36, mw * 1.05)))
+                else:
+                    mode = 'fill'
+                print(f'   auto mode -> {mode} (subject {mw:.2f} vs window {wfrac:.2f})', flush=True)
+        if mode == 'auto':
+            mode = 'fill'
         if S.get('rev'):
             ts = ts[::-1]
         rd = Reader(src, S['ss'], acc + 0.3)
@@ -453,9 +498,9 @@ def render(cfg, preview=False, only=None):
             if gl > 0:
                 img = glitch(img, gl, seed=f0 + j)
             img = ca(img, cad)
-            img = grade(np.clip(img, 0, 255).astype(np.uint8), pre, satm)
+            img = grade(img, pre, satm)
             if bri != 1.0:
-                img *= bri
+                img = cv2.convertScaleAbs(img, alpha=bri)
             for li, (tk, dur, col) in enumerate(LEAK):
                 if tk - dur / 2 <= gt < tk + dur / 2:
                     uu = (gt - (tk - dur / 2)) / dur
@@ -470,17 +515,21 @@ def render(cfg, preview=False, only=None):
                         al *= min(1.0, ko / 8)
                     paste_caption(img, cim, c['y'], sc, al)
             if flash > 0:
-                img = img * (1 - flash) + 255 * flash
+                img = cv2.convertScaleAbs(img, alpha=1 - flash, beta=255 * flash)
             if gt < FADEIN:
-                img *= gt / FADEIN
+                img = cv2.convertScaleAbs(img, alpha=gt / FADEIN)
             if gt > TEND - FADEOUT:
-                img *= max(0.0, (TEND - gt) / FADEOUT)
-            enc.stdin.write(np.clip(img, 0, 255).astype(np.uint8).tobytes())
+                img = cv2.convertScaleAbs(img, alpha=max(0.0, (TEND - gt) / FADEOUT))
+            enc.stdin.write(np.ascontiguousarray(img).tobytes())
             fi += 1
         rd.close()
         el = time.time() - t_start
         print(f'shot {si:2d} [{t0:6.2f}-{t1:6.2f}] {S["src"]}@{S["ss"]:.2f} done  frames={fi}/{NF}  {fi / el:.1f} fps', flush=True)
     enc.stdin.close(); enc.wait(); print('done', fi, out)
+
+
+def S_crop(cfg, key):
+    return cfg['SOURCES'][key].get('crop')
 
 
 def load(path):
